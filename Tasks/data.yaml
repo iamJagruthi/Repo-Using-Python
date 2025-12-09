@@ -1,0 +1,21 @@
+age: 22
+city: Hyderabad
+name: Jagruthi
+skills:
+- Python
+- SQL
+users:
+- age: 25
+  city: Banglore
+  name: Sneha
+  skills:
+  - Python
+  - SQL
+  - java
+- name: Srilekha
+  age: 27
+  city: Andhrapradesh
+  skills:
+  - Python
+  - SQL
+  - Flask restfulapi

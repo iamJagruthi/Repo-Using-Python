@@ -1,0 +1,34 @@
+[
+{
+"order_id": "ORD001",
+"customer": {
+"id": "C100",
+"name": "John"
+},
+"items": [
+{ "sku": "A001", "qty": 2, "price": 50 },
+{ "sku": "A002", "qty": 1, "price": 25 }
+]
+},
+{
+"order_id": "ORD002",
+"customer": {
+"id": "C200",
+"name": "Mary"
+},
+"items": [
+{ "sku": "A003", "qty": 3, "price": 20 }
+]
+}
+]
+
+
+ORD001 C100 John A001 2 50
+ORD001 C100 John A002 1 25
+ORD002 C200 Mary A003 3 20
+
+
+Load a CSV with data into a DataFrame?
+Rename any of two column names from a df?
+add a new column into df with values?
+

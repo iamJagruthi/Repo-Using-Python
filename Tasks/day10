@@ -1,0 +1,68 @@
+from flask import Flask, request, jsonify
+from flask_restful import Api, Resource
+import yaml
+import os
+
+app = Flask(__name__)
+api = Api(app)
+
+YAML_FILE = "data.yaml"
+
+class CreateYAML(Resource):
+    def post(self):
+        data = request.get_json()
+
+        with open(YAML_FILE,"w") as f:
+            yaml.dump(data,f, sort_keys = False)
+        return {"message": "YAML File has created","data":data},201
+
+
+class AppendYAML(Resource):
+    def post(self):
+        new_user = request.get_json()
+        if os.path.exists(YAML_FILE):
+            with open(YAML_FILE, "r") as f:
+                content = yaml.safe_load(f) or {}
+        else:
+            content = {}
+
+        if "users" not in content:
+            content["users"] = []
+
+        content["users"].append(new_user)
+
+        with open(YAML_FILE, "w") as f:
+            yaml.dump(content, f, sort_keys = False)
+
+        return {"message": "User appended", "data": content}, 200
+
+# class Insertdata(Resource):
+#     def post(self):
+#         new_data = request.get_json()
+
+#         if os.path.exists(YAML_FILE):
+#             with open(YAML_FILE, "r") as f:
+#                 content = yaml.safe_load(f) or {}
+#         else:
+#             content = {}
+#         content.update(new_data)
+
+#         with open(YAML_FILE, "w") as f:
+#             yaml.dump(content,f)
+#         return {"message": "Data added to YAML", "data": content},200
+    
+class RetriveYAML(Resource):
+    def get(self):
+        if not os.path.exists(YAML_FILE):
+            return {"message":"YAML file not found"},400
+        with open(YAML_FILE, "r") as f:
+            content = yaml.safe_load(f)
+        return {"data": content},200
+    
+api.add_resource(CreateYAML,"/createyaml")
+# api.add_resource(Insertdata, "/insertyaml")
+api.add_resource(RetriveYAML,"/readyaml")
+api.add_resource(AppendYAML,"/appendyaml")
+
+if __name__ == "__main__":
+    app.run(debug=True)
