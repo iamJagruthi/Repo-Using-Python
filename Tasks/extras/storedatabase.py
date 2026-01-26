@@ -8,7 +8,7 @@ def get_connection():
         host = "localhost",
         database = "company",
         user = "postgres",
-        password = "8500180706",
+        password = "xxxxxxxxx",
         port= "5432"
     )
 
