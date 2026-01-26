@@ -5,7 +5,7 @@ conn = psycopg2.connect(
     host = "localhost",
     database = "company",
     user = "postgres",
-    password = "8500180706",
+    password = "xxxxxxxxxxx",
     port = "5432"
 )
 
